@@ -58,4 +58,8 @@ bindsym --locked XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ to
 bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 
-bindsym Print exec grim
+# Selected region to clipboard
+bindsym $mod+Shift+s exec grim -g "$(slurp)" - | wl-copy
+
+# Full screen to clipboard
+bindsym Print exec grim - | wl-copy
